@@ -1,0 +1,46 @@
+name: Fehler melden / Report a bug
+description: Etwas funktioniert nicht wie beschrieben / Something does not work as described
+labels: [bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Was passiert? / What happens?
+      description: Was hast du erwartet, was ist stattdessen passiert? Meldungstext bitte wörtlich.
+    validations:
+      required: true
+  - type: textarea
+    id: schritte
+    attributes:
+      label: Schritte zum Nachstellen / Steps to reproduce
+      placeholder: |
+        1. Vorlage „Sub über Matrix“ laden
+        2. …
+    validations:
+      required: true
+  - type: dropdown
+    id: bereich
+    attributes:
+      label: Bereich / Area
+      options:
+        - Pult / Desk
+        - Aufbau, Kabel, Strom / Setup, cables, power
+        - Raum / Room
+        - Prüfung / Check
+        - Ton, Live-Eingang / Sound, live input
+        - Installation
+        - Dokumentation / Documentation
+    validations:
+      required: true
+  - type: input
+    id: umgebung
+    attributes:
+      label: Gerät, Browser oder Windows-Programm mit Version / Device, browser or Windows app with version
+      placeholder: "Windows 11, Edge 143"
+    validations:
+      required: true
+  - type: textarea
+    id: stand
+    attributes:
+      label: Gesicherter Stand / Saved state
+      description: Über ☰ → „Als Datei sichern“ erstellbar. Hilft oft sehr beim Nachstellen.
