@@ -41,6 +41,12 @@ Der Ton kommt am Gerät „Dein Rechner: Live-Eingang“ heraus und läuft per K
 - Preset-Werte der Libraries sind angenähert.
 - Kaskade, MIDI-Geräte und Slot-Karten lassen sich einstellen, es hängt aber kein zweites Gerät daran.
 
+## Ohne Internet
+
+- **Als Datei:** Projekt als ZIP laden, entpacken und `index.html` in Chrome oder Edge öffnen.
+- **Als Windows-Programm:** in `desktop/` einmal `npm install`, dann `npm run exe`. Der Installer liegt danach in `desktop/dist/`. Er ist nicht signiert, Windows warnt deshalb beim ersten Start.
+- **Alles in einer HTML-Datei:** `python3 tools/einzeldatei.py ziel.html`
+
 ## Entwicklung
 
 Kein Build nötig, `index.html` öffnen genügt. Vor einem Commit `python3 tools/version.py`, Prüfung mit `node tools/pruefen.js` (braucht Playwright).
