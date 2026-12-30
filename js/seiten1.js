@@ -1,9 +1,8 @@
 /* Seiten 1: Kanalansicht, Sends, HA, Patch, Pan, Insert, EQ, Dynamik */
 'use strict';
-function waehle(k) { if (Z.sel === k) return; Z.sel = k; if (istEin(k) || !istEin(k) && Z.mm > 8) Z.mm = Z.mm || 0; const p = oben(); if (p && p.kanal) p.kanal(k); if (Z.admin && profil().pref.cuesel) 0; neu(); }
+function waehle(k) { if (Z.sel === k) return; Z.sel = k; const p = oben(); if (p && p.kanal) p.kanal(k); neu(); }
 const block8 = k => { const l = k.startsWith('SI') ? SIS : k[0] === 'C' ? CHS : istMx(k) ? MXS : istMt(k) ? MTS : ['STL', 'STR', 'MONO'], i = Math.floor(l.indexOf(k) / 8) * 8; return l.slice(i, i + 8); };
 const schalt = (k, p) => () => setz(k, p, !hole(k, p));
-const mutePat = () => { };
 /* Send-Regler eines Kanals zu Bus b, berücksichtigt Stereobusse und FIXED */
 function sendP(k, b) {
   const n = nrVon(b), pb = paarBus(b), st = pb.stereo, ug = b.slice(0, 2) + (n % 2 ? n : n - 1), g = b.slice(0, 2) + (n % 2 ? n + 1 : n), fix = istMx(b) && pb.typ === 2;
@@ -42,7 +41,7 @@ seite('view', null, () => {
 }, { start: 'gain' });
 const muteZu = (k, g) => { const m = K(k).mute; setz(k, 'mute', m.includes(g) ? m.filter(x => x !== g) : [...m, g].sort()); };
 const rsSchalt = k => { const v = !K(k).rs.on; K(k).rs.on = v; const p = partner(k); if (p) K(p).rs.on = v; };
-function bandP(k, i) { const e = K(k).eq[i], pf = /pf/.test(e.t), z = { nach: 0 }; const mark = p => ({ ...p, dreh: n => { Z.band = i; p.dreh(n); } }), an = () => setz(k, `eq.${i}.an`, !e.an); return [mark(par(k, `eq.${i}.q`, 'q')), mark(par(k, `eq.${i}.f`, 'f')), pf ? { n: e.an ? 1 : 0, t: e.an ? 'ON' : 'OFF', dreh: n => { Z.band = i; setz(k, `eq.${i}.an`, n > 0); }, druck: an } : mark(par(k, `eq.${i}.g`, 'g'))]; }
+function bandP(k, i) { const e = K(k).eq[i], pf = /pf/.test(e.t); const mark = p => ({ ...p, dreh: n => { Z.band = i; p.dreh(n); } }), an = () => setz(k, `eq.${i}.an`, !e.an); return [mark(par(k, `eq.${i}.q`, 'q')), mark(par(k, `eq.${i}.f`, 'f')), pf ? { n: e.an ? 1 : 0, t: e.an ? 'ON' : 'OFF', dreh: n => { Z.band = i; setz(k, `eq.${i}.an`, n > 0); }, druck: an } : mark(par(k, `eq.${i}.g`, 'g'))]; }
 function dynKurz(k, nr, y, h) {
   const d = K(k)['d' + nr], D2 = 'd' + nr, tp = parThr(k, nr); let s = R(275, y, 285, h, '#000', '#fff') + chip('dyna' + nr, 277, y + 3, 62, 'DYNA' + nr, () => dynFenster(nr)) + B('dyna' + nr + 'on', 344, y + 3, 42, 15, 'ON', d.on ? 'w' : 'd', schalt(k, D2 + '.on'), 16) + TF(405, y + 15, d.typ, 36, 14, '#cde') + meterQ(425, y + 4, 130, 6, () => pegel(k, 'DYN' + nr)) + meterQ(425, y + 11, 130, 5, () => gr(k, nr), 'gr');
   s += T(304, y + 34, 'THRESH', 15) + dial('thr' + nr, 304, y + 51, 14, '#77716e', tp) + T(304, y + h - 4, tp.t, 16); DTYP[d.typ].p.forEach((p, i, a) => { const x = 304 + (i + 1) * (a.length > 4 ? 46 : 54), q = par(k, D2 + '.' + p[0], p[2]); s += T(x, y + 32, p[1].replace('ATTACK', 'ATK').replace('RELEASE', 'REL').replace('OUT GAIN', 'GAIN'), 15) + dial('', x, y + 51, 11, '#2c2c2c', q.n) + C(x, y + 51, 11, 'none', '#ddd') + T(x, y + h - 4, q.t, 16); }); return s;
@@ -52,8 +51,7 @@ const parThr = (k, nr) => par(k, `d${nr}.thr`, K(k)['d' + nr].typ === 'GATE' ? '
 function meterQ(x, y, w, h, fn, art = 'q') { const i = U.m.length; U.m.push({ fn, x, y, w, h, art: art === 'gr' ? 'qgr' : 'q' }); return R(x, y, w, h, '#000', '#777', .7, 0) + `<rect data-m="${i}" x="${x + .5}" y="${y + .5}" height="${h - 1}" width="0" fill="${art === 'gr' ? '#e8641e' : '#5fbf4a'}"/>`; }
 
 /* ---------- 8-Kanal-Fenster ---------- */
-const FK = { kanal() { } };
-function kopf8(l, y = 21) { return l.map((k, i) => { const x = 3 + i * 58, on = k === Z.sel; feldAn('', 0, 0, 0, 0); return R(x, y, 57, 15, on ? '#fff' : '#111') + TF(x + 28, y + 12, titel(k), 56, 16, on ? '#000' : '#fff') + R(x, y + 15, 57, 15, chFarbe(k)) + TF(x + 28, y + 27, chName(k), 56, 16) + (i ? L(x - .5, y, x - .5, 218, '#9a9492') : ''); }).join(''); }
+function kopf8(l, y = 21) { return l.map((k, i) => { const x = 3 + i * 58, on = k === Z.sel; return R(x, y, 57, 15, on ? '#fff' : '#111') + TF(x + 28, y + 12, titel(k), 56, 16, on ? '#000' : '#fff') + R(x, y + 15, 57, 15, chFarbe(k)) + TF(x + 28, y + 27, chName(k), 56, 16) + (i ? L(x - .5, y, x - .5, 218, '#9a9492') : ''); }).join(''); }
 function sendFenster() {
   const zuMix = () => istEin(Z.sel); if (istEin(Z.sel) && !Z.mm) Z.mm = 1;
   auf({ id: 'send', titel: () => zuMix() ? `SEND [to MIX ${Z.mm || 1}]` : istMt(Z.sel) ? `SEND [to ${titel(Z.sel)}]` : `SEND [from ${titel(Z.sel)}]`, g: [12, 56, 1.15, 470, 290], cur: 'level' + block8(Z.sel).indexOf(Z.sel), quelle: 0, inhalt(p) {

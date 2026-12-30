@@ -86,7 +86,7 @@ function portVektor(p) {
   if (!p) return null; const id = 'P:' + p; if (SIG.eing[id]) return SIG.eing[id]; const t = leer(vek(id)); SIG.eing[id] = t;
   if (p.startsWith('PB')) { const s = SL_PB + (p === 'PBR' ? 1 : 0); for (let b = 0; b < NB; b++) t[s * NB + b] = 1; }
   else if (p.startsWith('FX')) { const s = SL_FX + (p[2] - 5) * 2 + (p[3] === 'R' ? 1 : 0); if (Z.rack[p[2]] && Z.rack[p[2]].t === 'fx') for (let b = 0; b < NB; b++) t[s * NB + b] = 1; }
-  else { const g = p.startsWith('IN') ? db2a(-Z.ha[p].gain - 20 + (Z.trim['E' + p] || 0)) : 1; const l = SIG.buchse ? SIG.buchse(p) : []; for (const q of l) for (let b = 0; b < NB; b++) t[q.s * NB + b] += q.g * (q.b ? q.b[b] : 1) * g; }
+  else { const g = p.startsWith('IN') ? db2a(-Z.ha[p].gain - 20 + (Z.trim['E' + p] || 0)) : 1; const v = SIG.buchse && SIG.buchse(p); if (v) plus(t, v, g); }
   return t;
 }
 /* Sättigung: ab 0 dBFS wird begrenzt */

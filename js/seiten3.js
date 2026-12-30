@@ -143,8 +143,8 @@ function entsperren() { const auf2 = () => { Z.sperre = false; neu(); }; if (Z.p
 SEITEN.gesperrt = { zeichnen: () => R(0, 0, 564, 424, '#000') + T(282, 140, '== CONSOLE LOCK ==', 34, '#ffd21f') + T(282, 186, 'All console operations have been suspended.', 23) + T(282, 300, 'You may remove your USB storage device at this time.', 21) + R(0, 392, 564, 32, '#3a3331') + T(550, 414, "Press 'ENTER' key to cancel.", 20, '#fff', 'end') };
 /* ---------- USB-Dateien ---------- */
 const USBS = 'ls9sim.usb.v1';
-function usbSichern() { try { localStorage.setItem(USBS, JSON.stringify({ steckt: USB.steckt, songs: USB.songs.filter(s => !s.aufn), dateien: USB.dateien, name: USB.name })); } catch { melden('Der Browser kann den USB-Stick nicht speichern.'); } }
-function usbLaden() { try { const u = JSON.parse(localStorage.getItem(USBS)); if (u && Array.isArray(u.songs) && Array.isArray(u.dateien)) Object.assign(USB, u); } catch { } }
+function usbSichern() { try { localStorage.setItem(USBS, jsonAus({ steckt: USB.steckt, songs: USB.songs.filter(s => !s.aufn), dateien: USB.dateien, name: USB.name })); } catch { melden('Der Browser kann den USB-Stick nicht speichern.'); } }
+function usbLaden() { try { const u = jsonEin(localStorage.getItem(USBS) || 'null'); if (u && Array.isArray(u.songs) && Array.isArray(u.dateien)) Object.assign(USB, u); } catch { } }
 function usbStecken() { if (USB.steckt && REC.art) recTaste('stop'); USB.steckt = !USB.steckt; if (!USB.steckt) { REC.art = ''; REC.scharf = false; if (Z.nutzer.typ === 'key') { Z.nutzer = { typ: 'gast', name: 'Guest' }; } D.pop = D.pop.filter(p => p.id !== 'usb'); } melden(USB.steckt ? 'USB-Stick eingesteckt' : 'USB-Stick abgezogen'); usbSichern(); neu(); }
 function beschaeftigt() { D.busy = 'ACCESS'; neu(); setTimeout(() => { D.busy = ''; neu(); }, 1200); }
 function usbFenster(nurKey) {

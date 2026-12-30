@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LS9-16 Aufbau-Simulator</title>
+<meta name="description" content="Kompletten Aufbau mit Yamaha LS9-16, LD Systems DAVE 8 XS, Kabeln und Strom im Browser testen.">
+<meta name="theme-color" content="#0f1216">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2333373e'/%3E%3Cpath d='M9 5v22M16 5v22M23 5v22' stroke='%23000' stroke-width='3'/%3E%3Cpath d='M6 11h6M13 19h6M20 8h6' stroke='%23ffb224' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+<header>
+<h1>LS9-16 Aufbau-Simulator</h1>
+<nav role="tablist" aria-label="Ansicht"><button type="button" role="tab" data-tab="pult">Pult</button><button type="button" role="tab" data-tab="aufbau">Aufbau</button><button type="button" role="tab" data-tab="raum">Raum</button><button type="button" role="tab" data-tab="pruefung">Prüfung<span id="prZ"></span></button></nav>
+<button type="button" id="tonK">Ton aus</button><button type="button" id="menK" aria-label="Menü">☰</button>
+</header>
+<main>
+<section id="s-pult">
+<div id="pultR"><svg id="pult" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMin meet" aria-label="Bedienfeld des LS9-16"></svg><div id="pultAus" hidden>Das Pult ist aus. <button type="button" id="stromK" class="haupt">Einschalten</button></div></div>
+<div id="schirmR"><svg id="schirm" class="sf" viewBox="0 0 564 424" role="img" aria-label="Display, vergrößert. Bedienung nur über die Tasten und Regler am Pult."></svg>
+<div class="tipp"><p>Das Display reagiert wie beim echten Gerät nicht auf Tippen. Bedient wird nur mit Cursor, Wählrad, ENTER und den Tasten am Pult.</p><p>Tasten: <kbd>←↑↓→</kbd> Cursor, <kbd>Enter</kbd> ENTER, <kbd>+</kbd> <kbd>-</kbd> INC/DEC, <kbd>H</kbd> HOME, <kbd>1</kbd>–<kbd>8</kbd> SEL (mit Umschalt 9–16), <kbd>S</kbd> Scene, <kbd>O</kbd> Monitor, <kbd>E</kbd> Setup, <kbd>J</kbd> Channel Job, <kbd>R</kbd> Recorder, <kbd>M</kbd> Meter, <kbd>G</kbd> <kbd>T</kbd> Racks, <kbd>Y</kbd> <kbd>X</kbd> <kbd>C</kbd> <kbd>V</kbd> Layer. Mausrad über Reglern dreht sie. Umschalt + Klick hält eine Taste gedrückt.</p></div></div>
+<div id="zonen" aria-label="Pultausschnitt"></div>
+<div id="stand"><button type="button" id="haltK" aria-pressed="false">Taste halten</button><b id="spl"></b><span>Strom <span id="watt"></span></span></div>
+</section>
+<section id="s-aufbau" hidden>
+<div id="zeileA"><button type="button" data-a="plus" class="haupt">+ Gerät</button><button type="button" data-a="undo">Zurück</button><button type="button" data-a="alles">Alles zeigen</button><button type="button" data-a="z+" aria-label="Vergrößern">＋</button><button type="button" data-a="z-" aria-label="Verkleinern">－</button><button type="button" data-a="alleAn">Alles einschalten</button><button type="button" data-a="alleAus">Alles ausschalten</button></div>
+<svg id="buehne" aria-label="Aufbau mit Geräten und Kabeln"><g></g></svg><div id="blatt" class="blatt"></div>
+</section>
+<section id="s-raum" hidden>
+<div id="zeileR"><label>Breite <input type="number" id="rb" min="3" max="40" value="10"> m</label><label>Tiefe <input type="number" id="rt" min="3" max="40" value="12"> m</label><label class="hk"><input type="checkbox" id="wk" checked> Lautstärke färben</label></div>
+<svg id="raum" preserveAspectRatio="xMidYMid meet" aria-label="Raum von oben"></svg><div id="blattR" class="blatt"></div>
+</section>
+<section id="s-pruefung" hidden></section>
+</main>
+<div id="melde" role="status" aria-live="polite"></div>
+<dialog id="tonD" aria-label="Ton"><div class="dz"><button type="button" data-zu="tonD">Schließen</button></div><div id="tonI"></div></dialog>
+<dialog id="gerD" aria-label="Gerät hinzufügen"><div class="dz"><button type="button" data-zu="gerD">Schließen</button></div><h2>Gerät hinzufügen</h2><div id="geraete"></div></dialog>
+<dialog id="menD" aria-label="Menü"><div class="dz"><button type="button" data-zu="menD">Schließen</button></div>
+<h2>Vorlagen</h2><p class="leise">Eine Vorlage ersetzt Aufbau und Pulteinstellungen.</p><div id="vorl"></div><button type="button" id="zurueckV" hidden>Stand vor der Vorlage zurückholen</button>
+<h2 style="margin-top:18px">Stand</h2><p class="leise">Wird automatisch in diesem Browser gespeichert.</p><div class="reihe"><button type="button" data-a="sichern">Als Datei sichern</button><label class="knopf">Datei laden<input type="file" id="ladeF" accept=".json,application/json"></label></div>
+<h2 style="margin-top:18px">Gut zu wissen</h2><p>Zur Bedienung Schritt für Schritt: <a href="https://seven64.github.io/ls9-16-doku/" target="_blank" rel="noopener" style="color:var(--akzent)">LS9-16 Doku</a>.</p><p>Dies ist ein inoffizielles Übungsprogramm. Trennfrequenz (150 Hz), Eingangsempfindlichkeit und Stromaufnahme des DAVE 8 XS sind geschätzt, weil der Hersteller sie nicht nennt. Schalldruck und Rückkopplung sind Näherungen. Arbeiten am Drehstrom macht nur eine Elektrofachkraft.</p></dialog>
+<script src="js/modell.js"></script><script src="js/zeichnen.js"></script><script src="js/display.js"></script><script src="js/seiten1.js"></script><script src="js/seiten2.js"></script><script src="js/signal.js"></script><script src="js/seiten3.js"></script><script src="js/aufbau.js"></script><script src="js/audio.js"></script><script src="js/pult.js"></script><script src="js/buehne.js"></script><script src="js/pruefung.js"></script><script src="js/app.js"></script>
+</body>
+</html>
