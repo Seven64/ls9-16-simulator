@@ -1,0 +1,8 @@
+# Text liegt im Repository immer mit LF
+* text=auto eol=lf
+
+*.png binary
+*.woff2 binary
+*.exe binary
+
+desktop/package-lock.json linguist-generated=true

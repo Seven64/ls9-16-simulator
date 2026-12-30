@@ -1,0 +1,14 @@
+name: Wunsch / Feature request
+description: Eine Idee oder ein fehlendes Gerät / An idea or a missing device
+labels: [enhancement]
+body:
+  - type: textarea
+    id: ziel
+    attributes:
+      label: Was möchtest du tun können? / What do you want to be able to do?
+    validations:
+      required: true
+  - type: textarea
+    id: heute
+    attributes:
+      label: Wie geht es heute? / How do you do it today?
