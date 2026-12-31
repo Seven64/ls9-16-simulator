@@ -54,7 +54,7 @@ jobs:
           $titel = $null
           foreach ($i in 1..30) {
             Start-Sleep 2
-            try { $titel = (Invoke-RestMethod http://127.0.0.1:9333/json | Where-Object url -like 'app://simulator/*').title } catch { continue }
+            try { $titel = ((Invoke-RestMethod http://127.0.0.1:9333/json) | Where-Object url -like 'app://simulator/*').title } catch { continue }
             if ($titel -eq 'LS9-16 Aufbau-Simulator') { break }
           }
           if ($titel -ne 'LS9-16 Aufbau-Simulator') { throw "Fenster nicht gefunden: $titel" }
@@ -98,4 +98,9 @@ jobs:
           (cd pakete && sha256sum -- *.exe *.zip > SHA256SUMS.txt)
           awk -v v="## [${TAG#v}]" 'index($0, v) == 1 {an = 1; next} an && (/^## / || /^\[[0-9]/) {exit} an' CHANGELOG.md > notizen.md
           printf '\n> [!NOTE]\n> Der Installer ist nicht signiert, Windows warnt beim ersten Start: [Anleitung](https://github.com/%s/blob/%s/docs/INSTALLATION.md).\n' "$GITHUB_REPOSITORY" "$TAG" >> notizen.md
-          gh release create "$TAG" pakete/* --title "LS9-16 Simulator ${TAG#v}" --notes-file notizen.md --verify-tag
+          # Von Hand angelegtes Release: Text behalten, nur die Dateien anhängen
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release upload "$TAG" pakete/* --clobber
+          else
+            gh release create "$TAG" pakete/* --title "LS9-16 Simulator ${TAG#v}" --notes-file notizen.md --verify-tag
+          fi

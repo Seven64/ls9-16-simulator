@@ -2,7 +2,7 @@
 
 [Deutsch](../BENUTZERHANDBUCH.md) · **English**
 
-**As of:** 2026-12-30, version 1.0.0. New here? Take the [10-minute tour](GUIDE.md) first.
+**As of:** 2026-12-31, version 1.0.1. New here? Take the [10-minute tour](GUIDE.md) first.
 
 The simulator's own interface is in German. Its labels are given here in quotes with their meaning. The desk uses the original English labels.
 

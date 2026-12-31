@@ -55,7 +55,7 @@ npm start        # start without installer
 ## Release
 
 1. Raise the version in `desktop/package.json` and `desktop/package-lock.json`, add a section to the [CHANGELOG](../../CHANGELOG.md).
-2. After the merge, push the tag `v<version>`.
+2. After the merge, push the tag `v<version>` or create a release with this tag on GitHub. The files are added automatically.
 
 The workflow [release.yml](../../.github/workflows/release.yml) builds the installer on Windows, installs and starts it as a test, and only then
 publishes it with project ZIP and checksums. Started by hand, it is a rehearsal and publishes nothing.
