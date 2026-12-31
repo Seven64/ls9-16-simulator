@@ -2,7 +2,7 @@
 
 **Deutsch** · [English](en/USER-MANUAL.md)
 
-**Stand:** 2026-12-30, Version 1.0.0. Zum Einstieg besser zuerst den [Rundgang in 10 Minuten](GUIDE.md) machen.
+**Stand:** 2026-12-31, Version 1.0.1. Zum Einstieg besser zuerst den [Rundgang in 10 Minuten](GUIDE.md) machen.
 
 ## Inhalt
 

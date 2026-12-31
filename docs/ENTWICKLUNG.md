@@ -55,7 +55,7 @@ npm start        # ohne Installer starten
 ## Release
 
 1. Version in `desktop/package.json` und `desktop/package-lock.json` erhöhen, Abschnitt im [CHANGELOG](../CHANGELOG.md) anlegen.
-2. Nach dem Merge den Tag `v<Version>` setzen.
+2. Nach dem Merge den Tag `v<Version>` setzen oder auf GitHub ein Release mit diesem Tag anlegen. Die Dateien kommen automatisch dazu.
 
 Der Ablauf [release.yml](../.github/workflows/release.yml) baut den Installer unter Windows, installiert und startet ihn zur Probe und
 veröffentlicht ihn erst danach, zusammen mit Projekt-ZIP und Prüfsummen. Von Hand gestartet, läuft er als Probe ohne Veröffentlichung.

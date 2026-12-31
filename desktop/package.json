@@ -1,7 +1,7 @@
 {
   "name": "ls9-16-simulator",
   "productName": "LS9-16 Simulator",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "LS9-16 Aufbau-Simulator (inoffiziell)",
   "author": "Seven64",
   "private": true,
